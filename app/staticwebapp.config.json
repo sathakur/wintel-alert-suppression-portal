@@ -1,6 +1,10 @@
 {
   "routes": [
     {
+      "route": "/.auth/login/github",
+      "statusCode": 404
+    },
+    {
       "route": "/unauthorized.html",
       "allowedRoles": [
         "anonymous",
@@ -18,10 +22,6 @@
       "allowedRoles": [
         "wintel_requester"
       ]
-    },
-    {
-      "route": "/.auth/login/github",
-      "statusCode": 404
     }
   ],
   "responseOverrides": {
