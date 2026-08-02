@@ -1,0 +1,15 @@
+{
+  "name": "wintel-alert-suppression-api",
+  "version": "1.0.0",
+  "private": true,
+  "main": "src/functions/*.js",
+  "scripts": {
+    "start": "func start"
+  },
+  "engines": {
+    "node": "20"
+  },
+  "dependencies": {
+    "@azure/functions": "^4.7.2"
+  }
+}

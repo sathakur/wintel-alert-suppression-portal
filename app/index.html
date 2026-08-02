@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wintel Alert Suppression</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Wintel Alert Suppression</h1>
+      <p>Submit up to 20 VM hostnames for a single maintenance window.</p>
+    </div>
+    <div class="user-panel">
+      <span id="signedInUser">Checking sign-in…</span>
+      <a href="/.auth/logout?post_logout_redirect_uri=/" class="link-button">Sign out</a>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="card">
+      <div class="notice">
+        Submit the request at least 45 minutes before maintenance. Alerts remain visible,
+        but action-group notifications are suppressed during the approved window.
+      </div>
+
+      <form id="suppressionForm" novalidate>
+        <div class="field full">
+          <label for="hostnames">VM hostnames <span aria-hidden="true">*</span></label>
+          <textarea
+            id="hostnames"
+            name="hostnames"
+            rows="8"
+            maxlength="5000"
+            placeholder="WINVM001&#10;WINVM002&#10;WINVM003"
+            required></textarea>
+          <div class="field-help">
+            One hostname per line, or separate values with commas/semicolons.
+            Maximum 20 unique hostnames.
+          </div>
+          <div id="hostnameCount" class="counter">0 / 20</div>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="startDateTime">Start date and time <span aria-hidden="true">*</span></label>
+            <input id="startDateTime" name="startDateTime" type="datetime-local" required>
+          </div>
+
+          <div class="field">
+            <label for="endDateTime">End date and time <span aria-hidden="true">*</span></label>
+            <input id="endDateTime" name="endDateTime" type="datetime-local" required>
+          </div>
+
+          <div class="field">
+            <label for="timeZone">Time zone <span aria-hidden="true">*</span></label>
+            <select id="timeZone" name="timeZone" required>
+              <option value="">Select a time zone</option>
+              <option value="India Standard Time">India Standard Time</option>
+              <option value="W. Europe Standard Time">W. Europe Standard Time</option>
+              <option value="GMT Standard Time">GMT Standard Time</option>
+              <option value="UTC">UTC</option>
+              <option value="Eastern Standard Time">Eastern Standard Time</option>
+              <option value="Central Standard Time">Central Standard Time</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="environment">Environment hint</label>
+            <select id="environment" name="environment">
+              <option value="">Not provided</option>
+              <option value="Production">Production</option>
+              <option value="Development">Development</option>
+              <option value="Test">Test</option>
+              <option value="UAT">UAT</option>
+              <option value="DR">DR</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="changeNumber">Change / incident number <span aria-hidden="true">*</span></label>
+            <input
+              id="changeNumber"
+              name="changeNumber"
+              type="text"
+              maxlength="80"
+              placeholder="CHG0012345"
+              required>
+          </div>
+
+          <div class="field full-grid">
+            <label for="reason">Reason <span aria-hidden="true">*</span></label>
+            <textarea
+              id="reason"
+              name="reason"
+              rows="3"
+              maxlength="500"
+              placeholder="Monthly Windows patching"
+              required></textarea>
+          </div>
+        </div>
+
+        <div id="validationMessage" class="validation-message" role="alert"></div>
+
+        <div class="actions">
+          <button id="submitButton" type="submit">Submit suppression request</button>
+          <button id="clearButton" type="button" class="secondary">Clear</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="resultArea" class="card result-card" hidden aria-live="polite"></section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
